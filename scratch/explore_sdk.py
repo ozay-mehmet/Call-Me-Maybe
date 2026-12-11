@@ -14,7 +14,6 @@
 
 """Scratch experiment: explore the llm_sdk (not part of the submission)."""
 import time
-
 import numpy as np
 from llm_sdk import Small_LLM_Model
 

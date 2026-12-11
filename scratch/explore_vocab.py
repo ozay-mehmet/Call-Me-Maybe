@@ -19,19 +19,19 @@ import sys
 def main(path: str) -> None:
     """Print basic facts about the vocabulary file."""
     with open(path, encoding="utf-8") as f:
-        vocab: dict[str, int] = json.load(f)
+        vocab: list[dict[str, str]] = json.load(f)
 
-    print("entries:", len(vocab))
-    print("max id :", max(vocab.values()))
+    print("entries:", ((vocab[0].values())))
+    print("max id :", max(vocab[0].values()))
 
-    id_to_tok = {i: t for t, i in vocab.items()}
+    id_to_tok = {i: t for t, i in vocab[0].items()}
     for tid in (0, 1, 2, 100, 1000, 10000):
         print(tid, repr(id_to_tok.get(tid)))
 
-    with_g = [t for t in vocab if t.startswith("\u0120")][:5]
+    with_g = [t for t in vocab[0] if t.startswith("\u0120")][:5]
     print("tokens starting with Ġ:", with_g)
     for sym in ('"', "{", "}", ":", ","):
-        print(repr(sym), "->", vocab.get(sym))
+        print(repr(sym), "->", vocab[0].get(sym))
 
 
 if __name__ == "__main__":

@@ -13,10 +13,15 @@
 
 """Entry point for the call me maybe project."""
 
+from llm_sdk import Small_LLM_Model
+
 
 def main() -> None:
-    """Run the program."""
-    print("call me maybe: environment OK")
+    model = Small_LLM_Model()
+
+    prompt = "The capital of France is"
+    ids: list[int] = model.encode(prompt)[0].tolist()
+    print(ids)
 
 
 if __name__ == "__main__":
