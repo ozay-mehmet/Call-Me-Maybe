@@ -24,5 +24,9 @@ dev = [
 ]
 
 [tool.mypy]
-follow_untyped_imports = true
+mypy_path = "llm_sdk"
 exclude = ["scratch/", "llm_sdk/"]
+
+[[tool.mypy.overrides]]
+module = "llm_sdk"
+follow_imports = "silent"
