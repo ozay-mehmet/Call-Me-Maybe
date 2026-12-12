@@ -7,11 +7,9 @@
 #   By: mozay <mozay@student.42kocaeli.com.tr>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/13 00:04:45 by mozay               #+#    #+#            #
-#   Updated: 2026/12/13 00:05:50 by mozay              ###   ########.fr      #
+#   Updated: 2026/12/13 00:48:35 by mozay              ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
-
-"""Turn one natural-language prompt into one function call."""
 
 import json
 
