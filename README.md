@@ -1,6 +1,6 @@
 *This project has been created as part of the 42 curriculum by mozay.*
 
-# call me maybe
+# Call Me Maybe
 
 Function calling with a small LLM (Qwen3-0.6B) using constrained decoding.
 
