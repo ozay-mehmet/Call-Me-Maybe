@@ -44,13 +44,11 @@ def make_call(decoder: Decoder, prompt: str,
     decoder.ids = []
     decoder.add_text(build_context(prompt, functions))
 
-    # 1) the function name: only the real names are allowed
     decoder.add_text('{"name": "')
     chosen = decoder.choose([f.name + '"' for f in functions])
     func = next(f for f in functions if f.name + '"' == chosen)
     decoder.add_text(', "parameters": {')
 
-    # 2) the arguments, one by one, in the order of the definition
     params = {}
     for i, (pname, spec) in enumerate(func.parameters.items()):
         separator = ", " if i > 0 else ""

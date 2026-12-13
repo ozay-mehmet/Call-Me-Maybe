@@ -63,8 +63,6 @@ class Decoder(BaseModel):
     string_stop_ids: Any
     ids: list[int] = Field(default_factory=list)
 
-    # ---- basic building blocks -------------------------------------
-
     def add_text(self, text: str) -> None:
         """Append fixed text (not chosen by the LLM) to the context."""
         self.ids += self.model.encode(text)[0].tolist()
@@ -75,8 +73,6 @@ class Decoder(BaseModel):
         masked = np.full_like(logits, -np.inf)
         masked[allowed] = logits[allowed]
         return int(np.argmax(masked))
-
-    # ---- one generator per kind of value ---------------------------
 
     def choose(self, options: list[str]) -> str:
         """Generate exactly one of `options`, token by token."""
