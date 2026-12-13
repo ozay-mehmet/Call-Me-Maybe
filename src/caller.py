@@ -7,7 +7,7 @@
 #   By: mozay <mozay@student.42kocaeli.com.tr>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/13 00:04:45 by mozay               #+#    #+#            #
-#   Updated: 2026/12/13 00:48:35 by mozay              ###   ########.fr      #
+#   Updated: 2026/12/13 12:50:34 by mozay              ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -56,4 +56,4 @@ def make_call(decoder: Decoder, prompt: str,
         separator = ", " if i > 0 else ""
         decoder.add_text(f"{separator}{json.dumps(pname)}: ")
         params[pname] = decoder.generate_value(spec.type)
-    return FunctionCall(prompt, func.name, params)
+    return FunctionCall(prompt=prompt, name=func.name, parameters=params)

@@ -7,7 +7,7 @@
 #   By: mozay <mozay@student.42kocaeli.com.tr>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/12 23:44:49 by mozay               #+#    #+#            #
-#   Updated: 2026/12/13 00:06:31 by mozay              ###   ########.fr      #
+#   Updated: 2026/12/13 12:36:49 by mozay              ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -157,5 +157,6 @@ def make_decoder(model: Any, texts: list[str]) -> Decoder:
          if t and '"' not in t and all(c >= " " for c in t)])
     string_stop_ids = np.array(
         [i for i, t in enumerate(texts) if t.startswith('"')])
-    return Decoder(model, texts, text_to_ids, number_ids, number_stop_ids,
-                   string_ids, string_stop_ids)
+    return Decoder(model=model, texts=texts, text_to_ids=text_to_ids,
+                   number_ids=number_ids, number_stop_ids=number_stop_ids,
+                   string_ids=string_ids, string_stop_ids=string_stop_ids)
