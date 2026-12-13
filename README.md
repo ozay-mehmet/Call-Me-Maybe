@@ -141,19 +141,24 @@ cannot contain a double quote; numbers use plain notation (no `1e5`).
 
 ## Performance analysis
 
-Measured on the 11 provided sample prompts (hardware: <describe your machine,
-e.g. CPU model / GPU>):
+Measured on the 11 provided sample prompts. Hardware: 11th Gen Intel Core
+i7-11370H @ 3.30 GHz, 15 GB RAM, no working NVIDIA GPU driver (the model
+runs on the CPU).
 
 - **Function selection:** 11/11 correct.
-- **Arguments:** 10/11 judged correct by manual review. The remaining one is
-  a regex argument (see below).
-- **Validity:** 100% of the outputs are valid JSON matching the schema, by
-  construction.
-- **Speed:** about <fill in> for 11 prompts (roughly 5 s for simple prompts,
-  15-30 s for prompts with string arguments), well under the 5 minute limit.
+- **Arguments:** 10/11 judged correct by manual review. The remaining one
+  is a regex argument (see "Challenges faced").
+- **Validity:** 100% of the outputs are valid JSON matching the schema.
+  This holds by construction, because the program writes the structure and
+  the model can only choose allowed tokens.
+- **Speed:** the 11 prompts take about 1.5 minutes in total (1 min 26 s
+  in the last run, about 8 s per prompt), well under the 5 minute limit.
+  Simple prompts (numbers, short strings) take 3-10 s. Prompts with long
+  string arguments (regex replacements) take 13-21 s.
 
 The SDK has no KV-cache, so every generated token re-processes the whole
-prompt. Long prompts and long strings are therefore the slowest cases.
+prompt. This is why long strings are the slowest case. Timings vary with
+the load of the machine.
 
 ## Challenges faced
 
