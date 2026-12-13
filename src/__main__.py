@@ -7,7 +7,7 @@
 #   By: mozay <mozay@student.42kocaeli.com.tr>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/13 00:48:30 by mozay               #+#    #+#            #
-#   Updated: 2026/12/13 00:48:37 by mozay              ###   ########.fr      #
+#   Updated: 2026/12/13 15:39:53 by mozay              ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -38,6 +38,12 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def format_call(call: FunctionCall) -> str:
+    """Show a call like a normal function call: fn_name(a=1.0, b=2.0)."""
+    args = ", ".join(f"{k}={v!r}" for k, v in call.parameters.items())
+    return f"{call.name}({args})"
+
+
 def main() -> int:
     """Run the whole pipeline; return the exit code."""
     args = parse_args()
@@ -58,23 +64,30 @@ def main() -> int:
     decoder = make_decoder(model, texts)
 
     calls: list[FunctionCall] = []
-    start = time.time()
-    for item in prompts:
+    total = len(prompts)
+    start = time.perf_counter()
+    for number, item in enumerate(prompts, 1):
+        step_start = time.perf_counter()
         try:
             call = make_call(decoder, item.prompt, functions)
         except Exception as exc:
-            print(f"Warning: skipped {item.prompt!r}: {exc}", file=sys.stderr)
+            print(f"[{number}/{total}] FAILED: {item.prompt!r}: {exc}",
+                  file=sys.stderr)
             continue
         calls.append(call)
-        print(f"{item.prompt!r} -> {call.name} {call.parameters}")
+        step = time.perf_counter() - step_start
+        print(f"[{number}/{total}] {step:5.1f}s  {item.prompt}")
+        print(f"            -> {format_call(call)}")
 
     try:
         save_calls(calls, args.output)
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
-    print(f"Done: {len(calls)}/{len(prompts)} prompts in "
-          f"{time.time() - start:.1f}s -> {args.output}")
+    elapsed = time.perf_counter() - start
+    print(f"\nDone: {len(calls)}/{total} prompts in {elapsed:.1f}s "
+          f"(avg {elapsed / max(total, 1):.1f}s per prompt)")
+    print(f"Output written to {args.output}")
     return 0
 
 
