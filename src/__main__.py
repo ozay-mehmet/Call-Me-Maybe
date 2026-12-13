@@ -7,7 +7,7 @@
 #   By: mozay <mozay@student.42kocaeli.com.tr>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/13 00:48:30 by mozay               #+#    #+#            #
-#   Updated: 2026/12/13 15:39:53 by mozay              ###   ########.fr      #
+#   Updated: 2026/12/13 16:29:14 by mozay              ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -42,6 +42,14 @@ def format_call(call: FunctionCall) -> str:
     """Show a call like a normal function call: fn_name(a=1.0, b=2.0)."""
     args = ", ".join(f"{k}={v!r}" for k, v in call.parameters.items())
     return f"{call.name}({args})"
+
+
+def format_duration(seconds: float) -> str:
+    """Show a duration as '1 min 40 s' (or '45 s' if under a minute)."""
+    minutes, secs = divmod(int(round(seconds)), 60)
+    if minutes == 0:
+        return f"{secs} s"
+    return f"{minutes} min {secs} s"
 
 
 def main() -> int:
@@ -85,8 +93,9 @@ def main() -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     elapsed = time.perf_counter() - start
-    print(f"\nDone: {len(calls)}/{total} prompts in {elapsed:.1f}s "
-          f"(avg {elapsed / max(total, 1):.1f}s per prompt)")
+    print(f"\nDone: {len(calls)}/{total} prompts in "
+          f"{format_duration(elapsed)} "
+          f"(avg {elapsed / max(total, 1):.1f} s per prompt)")
     print(f"Output written to {args.output}")
     return 0
 

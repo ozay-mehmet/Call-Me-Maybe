@@ -7,7 +7,7 @@
 #   By: mozay <mozay@student.42kocaeli.com.tr>       +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/13 00:04:45 by mozay               #+#    #+#            #
-#   Updated: 2026/12/13 12:50:34 by mozay              ###   ########.fr      #
+#   Updated: 2026/12/13 16:29:32 by mozay              ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -18,9 +18,13 @@ from .models import FunctionCall, FunctionDef
 
 INSTRUCTIONS = (
     "You are a function-calling assistant. Pick the function that best "
-    "matches the user's request and fill in its arguments. Copy text "
-    "values exactly from the request. Regex arguments must be regular "
-    "expressions. Answer only with JSON.\n\nAvailable functions:\n"
+    "matches the user's request and fill in its arguments.\n"
+    "Rules:\n"
+    "- Copy text values exactly as written in the request.\n"
+    "- A regex must match exactly what the user wants replaced, nothing "
+    "more: no extra spaces or characters around it.\n"
+    "- A replacement must be exactly the text the user asked for.\n"
+    "- Answer only with JSON.\n\nAvailable functions:\n"
 )
 
 
